@@ -20,3 +20,5 @@ class MemberTest(unittest.TestCase):
         r = checkout([("mug", 1)], member=True)
         self.assertEqual(r["discount"], 120)
         self.assertEqual(r["total"], 1575)
+        self.assertIsInstance(r["discount"], int)
+        self.assertIsInstance(r["total"], int)
