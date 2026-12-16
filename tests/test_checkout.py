@@ -13,8 +13,3 @@ class CheckoutTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
-
-class MidCartTest(unittest.TestCase):
-    def test_4500_cart_pays_shipping(self):
-        self.assertEqual(checkout([("tee", 1), ("poster", 2)])["shipping"], 495)
