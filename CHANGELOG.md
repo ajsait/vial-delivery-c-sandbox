@@ -1,5 +1,5 @@
 # Changelog
 
 - Initial checkout pricing.
-- Free shipping from 4000 cents.
 - Test a 4500-cent cart.
+- Restore free shipping for carts over 5000 cents.
