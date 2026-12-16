@@ -1,6 +1,6 @@
 PRICES = {"mug": 1200, "tee": 2500, "poster": 1000}
 SHIPPING_CENTS = 495
-FREE_SHIPPING_FROM = 4000
+FREE_SHIPPING_FROM = 5000
 
 
 def checkout(cart):
