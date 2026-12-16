@@ -45,6 +45,12 @@ class CheckoutTest(unittest.TestCase):
             {"items": 5000, "shipping": 495, "discount": 0, "total": 5495},
         )
 
+    def test_offsetting_lines_can_remove_bundle_eligibility(self):
+        self.assertEqual(
+            checkout([("mug", 1), ("tee", 1), ("mug", -1)]),
+            {"items": 2500, "shipping": 495, "discount": 0, "total": 2995},
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
