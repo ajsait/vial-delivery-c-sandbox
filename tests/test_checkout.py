@@ -13,3 +13,8 @@ class CheckoutTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PosterTest(unittest.TestCase):
+    def test_poster_price(self):
+        self.assertEqual(checkout([("poster", 1)])["items"], 1100)
