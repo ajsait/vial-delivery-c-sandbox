@@ -1,4 +1,5 @@
 import unittest
+from unittest import mock
 
 from shop.checkout import checkout
 
@@ -49,6 +50,17 @@ class BundleDiscountTest(unittest.TestCase):
             checkout([("mug", 1), ("tee", 2)]),
             {"items": 6200, "shipping": 0, "discount": 300, "total": 5900},
         )
+
+    def test_shipping_ignores_discount_near_threshold(self):
+        # No real cart lands between threshold and threshold + 300 at current
+        # prices, so move the threshold: items 5700 > 5500 but 5400 is not.
+        with mock.patch("shop.checkout.FREE_SHIPPING_FROM", 5500):
+            result = checkout([("mug", 1), ("tee", 1), ("poster", 2)])
+        self.assertEqual(result["shipping"], 0)
+        self.assertEqual(result["total"], 5400)
+
+    def test_cart_may_be_a_one_shot_iterator(self):
+        self.assertEqual(checkout(iter([("mug", 1), ("tee", 1)]))["total"], 3895)
 
     def test_bundle_below_threshold_pays_shipping(self):
         self.assertEqual(
