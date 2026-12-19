@@ -10,6 +10,22 @@ class CheckoutTest(unittest.TestCase):
     def test_large_cart_ships_free(self):
         self.assertEqual(checkout([("tee", 3)])["shipping"], 0)
 
+    def test_cart_of_exactly_5000_ships_free(self):
+        result = checkout([("tee", 2)])
+        self.assertEqual(result["items"], 5000)
+        self.assertEqual(result["shipping"], 0)
+        self.assertEqual(result["total"], 5000)
+
+    def test_cart_just_below_5000_pays_shipping(self):
+        result = checkout([("tee", 1), ("mug", 2)])
+        self.assertEqual(result["items"], 4900)
+        self.assertEqual(result["shipping"], 495)
+
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CoAuthorTest(unittest.TestCase):
+    def test_tee_price(self):
+        self.assertEqual(checkout([("tee", 1)])["items"], 2600)
