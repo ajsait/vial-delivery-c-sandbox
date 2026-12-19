@@ -28,6 +28,18 @@ class BundleDiscountTest(unittest.TestCase):
     def test_cart_may_be_a_one_shot_iterator(self):
         self.assertEqual(checkout(iter([("mug", 1), ("tee", 1)]))["total"], 3895)
 
+    def test_cart_generator_may_reuse_one_mutable_line(self):
+        def lines():
+            line = ["mug", 1]
+            yield line
+            line[0] = "tee"
+            yield line
+
+        self.assertEqual(
+            checkout(lines()),
+            {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
+        )
+
     def test_zero_quantity_line_does_not_count(self):
         self.assertEqual(checkout([("mug", 1), ("tee", 0)])["discount"], 0)
         self.assertEqual(checkout([("mug", 0), ("tee", 1)])["discount"], 0)
