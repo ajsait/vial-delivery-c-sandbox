@@ -54,6 +54,18 @@ class BundleDiscountTest(unittest.TestCase):
         self.assertEqual((result["items"], result["shipping"]), (4700, 495))
         self.assertEqual(result["total"], 4895)
 
+    def test_bundle_at_free_shipping_threshold_pays_shipping(self):
+        # items exactly 5000 is not above the threshold, discount or not.
+        with mock.patch.dict(checkout_module.PRICES, {"poster": 1300}):
+            result = checkout([("mug", 1), ("tee", 1), ("poster", 1)])
+        self.assertEqual((result["items"], result["shipping"]), (5000, 495))
+        self.assertEqual(result["total"], 5195)
+
+    def test_cart_may_be_a_one_shot_iterable(self):
+        result = checkout(iter([("mug", 1), ("tee", 1)]))
+        self.assertEqual(result["discount"], 300)
+        self.assertEqual(result["total"], 3895)
+
 
 if __name__ == "__main__":
     unittest.main()
