@@ -30,7 +30,7 @@ class BundleDiscountTest(unittest.TestCase):
         self.assertEqual(result["total"], 2500 + 495)
 
     def test_shipping_decided_on_pre_discount_items(self):
-        # No current catalogue cart lands in 5001..5300, so raise the mug price
+        # No catalogue bundle cart lands in 5001..5300, so raise the mug price
         # to get items 5100: free shipping even though 5100 - 300 <= 5000.
         with mock.patch.dict(PRICES, {"mug": 2600}):
             result = checkout([("mug", 1), ("tee", 1)])
@@ -47,6 +47,18 @@ class BundleDiscountTest(unittest.TestCase):
     def test_one_shot_iterable_cart(self):
         self.assertEqual(
             checkout(iter([("mug", 1), ("tee", 1)])),
+            {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
+        )
+
+    def test_cart_reusing_a_mutable_line(self):
+        def lines():
+            line = ["mug", 1]
+            yield line
+            line[0] = "tee"
+            yield line
+
+        self.assertEqual(
+            checkout(lines()),
             {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
         )
 
