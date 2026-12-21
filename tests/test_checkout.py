@@ -32,7 +32,8 @@ class BundleDiscountTest(unittest.TestCase):
         )
 
     def test_items_just_over_threshold_ship_free_despite_discount(self):
-        # No mug + tee cart lands in 5001..5300 at real prices, so patch them.
+        # No mug + tee cart with positive quantities lands in 5001..5300 at
+        # real prices, so patch them.
         with mock.patch.dict(checkout_module.PRICES, {"mug": 1200, "tee": 3900}):
             self.assertEqual(
                 checkout([("mug", 1), ("tee", 1)]),
@@ -43,6 +44,18 @@ class BundleDiscountTest(unittest.TestCase):
         result = checkout(iter([("mug", 1), ("tee", 1)]))
         self.assertEqual(result["discount"], 300)
         self.assertEqual(result["total"], 3895)
+
+    def test_generator_reusing_one_line_object_is_priced_per_line(self):
+        def lines():
+            line = ["mug", 1]
+            yield line
+            line[0] = "tee"
+            yield line
+
+        self.assertEqual(
+            checkout(lines()),
+            {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
+        )
 
     def test_carts_without_the_bundle_are_unchanged(self):
         cases = {
