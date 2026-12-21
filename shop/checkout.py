@@ -12,6 +12,7 @@ def checkout(cart):
     on it. A cart holding at least one mug and at least one tee gets
     ``BUNDLE_DISCOUNT_CENTS`` off once.
     """
+    cart = list(cart)
     items = sum(PRICES[sku] * qty for sku, qty in cart)
     shipping = 0 if items > FREE_SHIPPING_FROM else SHIPPING_CENTS
     present = {sku for sku, qty in cart if qty >= 1}
