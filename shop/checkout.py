@@ -15,6 +15,7 @@ def _has_bundle(cart):
 
 def checkout(cart):
     """Price a cart of (sku, quantity) pairs. Returns amounts in cents."""
+    cart = list(cart)  # read twice below; accept one-shot iterables
     items = sum(PRICES[sku] * qty for sku, qty in cart)
     shipping = 0 if items > FREE_SHIPPING_FROM else SHIPPING_CENTS
     discount = BUNDLE_DISCOUNT_CENTS if _has_bundle(cart) else 0
