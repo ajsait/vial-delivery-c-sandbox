@@ -1,5 +1,7 @@
 import unittest
+from unittest import mock
 
+from shop import checkout as checkout_module
 from shop.checkout import checkout
 
 
@@ -29,10 +31,18 @@ class BundleDiscountTest(unittest.TestCase):
             checkout([("mug", 1), ("tee", 2)]),
             {"items": 6200, "shipping": 0, "discount": 300, "total": 5900},
         )
-        # Over the free-shipping threshold only before the discount.
+        # Over the free-shipping threshold only before the discount
+        # (5700 > 5500 but 5700 - 300 = 5400 is not).
+        with mock.patch.object(checkout_module, "FREE_SHIPPING_FROM", 5500):
+            self.assertEqual(
+                checkout([("mug", 1), ("tee", 1), ("poster", 2)]),
+                {"items": 5700, "shipping": 0, "discount": 300, "total": 5400},
+            )
+
+    def test_accepts_one_shot_iterable(self):
         self.assertEqual(
-            checkout([("mug", 1), ("tee", 1), ("poster", 2)]),
-            {"items": 5700, "shipping": 0, "discount": 300, "total": 5400},
+            checkout(iter([("mug", 1), ("tee", 1)])),
+            {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
         )
 
     def test_carts_without_bundle_unchanged(self):
