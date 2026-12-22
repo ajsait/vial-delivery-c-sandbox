@@ -38,6 +38,11 @@ class BundleDiscountTest(unittest.TestCase):
         self.assertEqual(result["shipping"], 0)
         self.assertEqual(result["total"], 4900)
 
+    def test_bundle_detected_when_cart_is_an_iterator(self):
+        result = checkout(iter([("mug", 1), ("tee", 1)]))
+        self.assertEqual(result["discount"], 300)
+        self.assertEqual(result["total"], 3895)
+
     def test_zero_quantity_does_not_count_towards_bundle(self):
         self.assertEqual(checkout([("mug", 0), ("tee", 1)])["discount"], 0)
         self.assertEqual(checkout([("mug", 1), ("tee", 0)])["discount"], 0)
