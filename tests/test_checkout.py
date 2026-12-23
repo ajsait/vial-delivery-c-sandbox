@@ -25,6 +25,18 @@ class BundleDiscountTest(unittest.TestCase):
             {"items": 8600, "shipping": 0, "discount": 300, "total": 8300},
         )
 
+    def test_discount_applies_once_with_multiple_quantities(self):
+        self.assertEqual(
+            checkout([("mug", 3), ("tee", 2)]),
+            {"items": 8600, "shipping": 0, "discount": 300, "total": 8300},
+        )
+
+    def test_single_pass_cart_gets_discount(self):
+        self.assertEqual(
+            checkout(iter([("mug", 1), ("tee", 1)])),
+            {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
+        )
+
     def test_items_stay_before_discount_and_ship_free_above_threshold(self):
         self.assertEqual(
             checkout([("mug", 1), ("tee", 2)]),
