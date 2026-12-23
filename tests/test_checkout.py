@@ -32,6 +32,18 @@ class BundleDiscountTest(unittest.TestCase):
             result, {"items": 3700, "shipping": 495, "discount": 300, "total": 3895}
         )
 
+    def test_rows_are_read_once_in_order(self):
+        def reused_row():
+            row = ["mug", 1]
+            yield row
+            row[0] = "tee"
+            yield row
+
+        result = checkout(reused_row())
+        self.assertEqual(
+            result, {"items": 3700, "shipping": 495, "discount": 300, "total": 3895}
+        )
+
     def test_shipping_decided_on_pre_discount_items(self):
         with mock.patch.dict(checkout_module.PRICES, {"mug": 2600, "tee": 2500}):
             result = checkout([("mug", 1), ("tee", 1)])
