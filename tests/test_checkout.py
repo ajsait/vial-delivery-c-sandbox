@@ -13,3 +13,8 @@ class CheckoutTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BulkTest(unittest.TestCase):
+    def test_bulk_discount(self):
+        self.assertEqual(checkout([("mug", 4)])["bulk_discount"], 480)
