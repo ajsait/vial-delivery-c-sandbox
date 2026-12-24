@@ -19,3 +19,8 @@ class CheckoutTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CoAuthorTest(unittest.TestCase):
+    def test_tee_price(self):
+        self.assertEqual(checkout([("tee", 1)])["items"], 2600)
