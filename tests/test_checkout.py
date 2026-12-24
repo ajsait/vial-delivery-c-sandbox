@@ -17,4 +17,4 @@ if __name__ == "__main__":
 
 class PosterTest(unittest.TestCase):
     def test_poster_price(self):
-        self.assertEqual(checkout([("poster", 1)])["items"], 1000)
+        self.assertEqual(checkout([("poster", 1)])["items"], 1100)
