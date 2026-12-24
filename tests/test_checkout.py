@@ -11,10 +11,15 @@ class CheckoutTest(unittest.TestCase):
         self.assertEqual(checkout([("tee", 3)])["shipping"], 0)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class ThresholdTest(unittest.TestCase):
     def test_free_shipping_at_exactly_5000(self):
         self.assertEqual(checkout([("tee", 2)])["shipping"], 0)
+
+    def test_shipping_charged_just_below_5000(self):
+        result = checkout([("mug", 2), ("tee", 1)])
+        self.assertEqual(result["items"], 4900)
+        self.assertEqual(result["shipping"], 495)
+
+
+if __name__ == "__main__":
+    unittest.main()
