@@ -1,4 +1,4 @@
 # Changelog
 
 - Initial checkout pricing.
-- Free shipping from 4000 cents.
+- Revert the free-shipping threshold to 5000 cents and its 4500-cent test (da90060 was not approved by finance).
