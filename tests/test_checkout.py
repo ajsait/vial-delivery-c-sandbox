@@ -48,8 +48,23 @@ class CheckoutTest(unittest.TestCase):
         with mock.patch("shop.checkout.FREE_SHIPPING_FROM", 3500):
             self.assertEqual(checkout([("mug", 1), ("tee", 1)])["shipping"], 0)
 
-    def test_cart_may_be_an_iterator(self):
-        self.assertEqual(checkout(iter([("mug", 1), ("tee", 1)]))["discount"], 300)
+    def test_cart_and_rows_are_read_once(self):
+        def reused_row():
+            row = ["mug", 1]
+            yield row
+            row[0] = "tee"
+            yield row
+
+        for name, cart in [
+            ("iterator cart", iter([("mug", 1), ("tee", 1)])),
+            ("iterator rows", [iter(("mug", 1)), iter(("tee", 1))]),
+            ("reused row", reused_row()),
+        ]:
+            with self.subTest(name):
+                self.assertEqual(
+                    checkout(cart),
+                    {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
+                )
 
 
 if __name__ == "__main__":
