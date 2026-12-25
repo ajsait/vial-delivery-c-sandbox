@@ -18,3 +18,9 @@ if __name__ == "__main__":
 class MemberTest(unittest.TestCase):
     def test_member_discount(self):
         self.assertEqual(checkout([("tee", 3)], member=True)["discount"], 750)
+
+    def test_member_discount_excludes_shipping(self):
+        self.assertEqual(
+            checkout([("mug", 1)], member=True),
+            {"items": 1200, "shipping": 495, "discount": 120, "total": 1575},
+        )
