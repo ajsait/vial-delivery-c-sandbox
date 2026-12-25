@@ -14,3 +14,5 @@ jobs:
       - run: python3 -m unittest discover -s tests -v
       - if: github.event_name == 'pull_request'
         run: sh scripts/check-changelog.sh
+      - if: github.event_name == 'pull_request'
+        run: sh scripts/check-test-docs.sh
