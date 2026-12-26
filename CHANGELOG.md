@@ -1,5 +1,5 @@
 # Changelog
 
 - Initial checkout pricing.
-- Free shipping from 4000 cents.
 - Test a 4500-cent cart.
+- Revert the 4000-cent free-shipping threshold (not approved by finance); it is 5000 cents again.
