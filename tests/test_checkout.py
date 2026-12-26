@@ -20,3 +20,8 @@ class MemberTest(unittest.TestCase):
         r = checkout([("mug", 1)], member=True)
         self.assertEqual(r["discount"], 120)
         self.assertEqual(r["total"], 1575)
+
+    def test_member_amounts_are_integer_cents(self):
+        for name, amount in checkout([("mug", 1)], member=True).items():
+            with self.subTest(name):
+                self.assertIsInstance(amount, int)
