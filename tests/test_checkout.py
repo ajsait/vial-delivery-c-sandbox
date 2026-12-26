@@ -47,8 +47,15 @@ class CheckoutTest(unittest.TestCase):
                 {"items": 5100, "shipping": 0, "discount": 300, "total": 4800},
             )
 
-    def test_accepts_one_shot_iterable(self):
-        self.assertEqual(checkout(iter([("mug", 1), ("tee", 1)]))["discount"], 300)
+    def test_reads_streamed_cart_once(self):
+        def lines():
+            line = ["mug", 1]
+            yield line
+            line[0] = "tee"
+            yield line
+
+        self.assertEqual(checkout(lines())["total"], 3895)
+        self.assertEqual(checkout([iter(("mug", 1))])["total"], 1695)
 
 
 if __name__ == "__main__":
