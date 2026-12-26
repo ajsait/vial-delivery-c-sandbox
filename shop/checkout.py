@@ -8,3 +8,8 @@ def checkout(cart):
     items = sum(PRICES[sku] * qty for sku, qty in cart)
     shipping = 0 if items > FREE_SHIPPING_FROM else SHIPPING_CENTS
     return {"items": items, "shipping": shipping, "total": items + shipping}
+
+
+def cart_size(cart):
+    """How many single items a cart holds."""
+    return sum(qty for _, qty in cart)
