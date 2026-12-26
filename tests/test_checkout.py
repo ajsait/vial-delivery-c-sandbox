@@ -21,6 +21,17 @@ class CheckoutTest(unittest.TestCase):
         cart = [("mug", 1), ("tee", 1)]
         self.assertEqual(checkout(iter(cart)), checkout(cart))
 
+    def test_each_cart_line_is_read_once_as_it_arrives(self):
+        def reused_line():
+            line = ["mug", 1]
+            yield line
+            line[0] = "tee"
+            yield line
+
+        expected = {"items": 3700, "shipping": 495, "discount": 300, "total": 3895}
+        self.assertEqual(checkout(reused_line()), expected)
+        self.assertEqual(checkout([iter(["mug", 1]), iter(["tee", 1])]), expected)
+
     def test_bundle_discount_applies_once_per_cart(self):
         expected = {"items": 7400, "shipping": 0, "discount": 300, "total": 7100}
         self.assertEqual(checkout([("mug", 2), ("tee", 2)]), expected)
