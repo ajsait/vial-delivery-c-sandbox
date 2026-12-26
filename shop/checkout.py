@@ -10,10 +10,13 @@ def checkout(cart):
 
     A cart with at least one of each bundle SKU gets one flat discount.
     """
-    cart = list(cart)
-    items = sum(PRICES[sku] * qty for sku, qty in cart)
+    items = 0
+    in_cart = set()
+    for sku, qty in cart:
+        items += PRICES[sku] * qty
+        if qty >= 1:
+            in_cart.add(sku)
     shipping = 0 if items > FREE_SHIPPING_FROM else SHIPPING_CENTS
-    in_cart = {sku for sku, qty in cart if qty >= 1}
     discount = BUNDLE_DISCOUNT_CENTS if BUNDLE_SKUS <= in_cart else 0
     return {
         "items": items,

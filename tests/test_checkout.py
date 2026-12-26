@@ -55,6 +55,18 @@ class CheckoutTest(unittest.TestCase):
     def test_cart_may_be_an_iterator(self):
         self.assertEqual(checkout(iter([("mug", 1), ("tee", 1)]))["total"], 3895)
 
+    def test_iterator_may_reuse_one_mutable_pair(self):
+        def lines():
+            pair = ["mug", 1]
+            yield pair
+            pair[0] = "tee"
+            yield pair
+
+        self.assertEqual(
+            checkout(lines()),
+            {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
