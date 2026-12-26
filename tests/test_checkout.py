@@ -17,6 +17,10 @@ class CheckoutTest(unittest.TestCase):
             {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
         )
 
+    def test_bundle_discount_applies_to_an_iterator_cart(self):
+        cart = [("mug", 1), ("tee", 1)]
+        self.assertEqual(checkout(iter(cart)), checkout(cart))
+
     def test_bundle_discount_applies_once_per_cart(self):
         expected = {"items": 7400, "shipping": 0, "discount": 300, "total": 7100}
         self.assertEqual(checkout([("mug", 2), ("tee", 2)]), expected)
@@ -28,6 +32,7 @@ class CheckoutTest(unittest.TestCase):
         cases = [
             ([], 0, 495),
             ([("mug", 2)], 2400, 495),
+            ([("tee", 1)], 2500, 495),
             ([("tee", 1), ("poster", 1)], 3500, 495),
             ([("mug", 1), ("tee", 0)], 1200, 495),
             ([("mug", 0), ("tee", 3)], 7500, 0),
