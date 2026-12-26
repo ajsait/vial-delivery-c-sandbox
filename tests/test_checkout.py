@@ -11,10 +11,6 @@ class CheckoutTest(unittest.TestCase):
         self.assertEqual(checkout([("tee", 3)])["shipping"], 0)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class MemberTest(unittest.TestCase):
     def test_member_discount_excludes_shipping(self):
         r = checkout([("mug", 1)], member=True)
@@ -26,7 +22,11 @@ class MemberTest(unittest.TestCase):
             for name, amount in checkout(cart, member=True).items():
                 self.assertIsInstance(amount, int, name)
 
-    def test_non_member_gets_no_discount(self):
-        r = checkout([("mug", 1)])
-        self.assertEqual(r["discount"], 0)
-        self.assertEqual(r["total"], 1695)
+    def test_non_member_result_is_unchanged(self):
+        expected = {"items": 1200, "shipping": 495, "total": 1695}
+        self.assertEqual(checkout([("mug", 1)]), expected)
+        self.assertEqual(checkout([("mug", 1)], member=False), expected)
+
+
+if __name__ == "__main__":
+    unittest.main()
