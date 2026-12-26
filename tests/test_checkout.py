@@ -10,6 +10,9 @@ class CheckoutTest(unittest.TestCase):
     def test_large_cart_ships_free(self):
         self.assertEqual(checkout([("tee", 3)])["shipping"], 0)
 
+    def test_tee_price(self):
+        self.assertEqual(checkout([("tee", 1)])["items"], 2600)
+
 
 if __name__ == "__main__":
     unittest.main()
