@@ -1,3 +1,3 @@
 # shop
 
-Synthetic fixture for delivry tests.
+Synthetic fixture for delivery tests.
