@@ -16,6 +16,12 @@ class CheckoutTest(unittest.TestCase):
         self.assertEqual(checkout([("mug", 1), ("tee", 1)]), expected)
         self.assertEqual(checkout([("tee", 1), ("mug", 1)]), expected)
 
+    def test_bundle_discount_applies_to_one_shot_iterators(self):
+        self.assertEqual(
+            checkout(iter([("mug", 1), ("tee", 1)])),
+            {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
+        )
+
     def test_bundle_discount_applies_once_per_cart(self):
         self.assertEqual(
             checkout([("mug", 2), ("tee", 2), ("mug", 1), ("poster", 1)]),
@@ -45,7 +51,7 @@ class CheckoutTest(unittest.TestCase):
                 )
 
     def test_shipping_is_decided_before_bundle_discount(self):
-        # No cart at current prices lands within 300 cents above the threshold.
+        # No bundle cart at current prices lands within 300 cents above the threshold.
         with mock.patch.dict(PRICES, {"mug": 2700}):
             self.assertEqual(
                 checkout([("mug", 1), ("tee", 1)]),
