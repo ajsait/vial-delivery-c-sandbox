@@ -13,3 +13,8 @@ class CheckoutTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CapTest(unittest.TestCase):
+    def test_cap_price(self):
+        self.assertEqual(checkout([("cap", 1)])["items"], 1800)

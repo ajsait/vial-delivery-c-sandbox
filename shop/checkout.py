@@ -1,4 +1,4 @@
-PRICES = {"mug": 1200, "tee": 2500, "poster": 1000}
+PRICES = {"mug": 1200, "tee": 2500, "poster": 1000, "cap": 1800}
 SHIPPING_CENTS = 495
 FREE_SHIPPING_FROM = 5000
 
