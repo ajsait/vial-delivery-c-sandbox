@@ -16,8 +16,9 @@ class CheckoutTest(unittest.TestCase):
         self.assertEqual(checkout([("mug", 1), ("tee", 1)]), expected)
         self.assertEqual(checkout([("tee", 1), ("mug", 1)]), expected)
 
-    def test_cart_may_be_an_iterator(self):
-        self.assertEqual(checkout(iter([("mug", 1), ("tee", 1)]))["total"], 3895)
+    def test_cart_and_its_lines_may_be_iterators(self):
+        cart = iter([iter(("mug", 1)), iter(("tee", 1))])
+        self.assertEqual(checkout(cart)["total"], 3895)
 
     def test_bundle_discount_applies_once_per_cart(self):
         self.assertEqual(
