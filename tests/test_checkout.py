@@ -13,3 +13,10 @@ class CheckoutTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MemberTest(unittest.TestCase):
+    def test_member_discount(self):
+        self.assertEqual(checkout([("tee", 3)], member=True)["discount"], 750)
+        self.assertEqual(checkout([("tee", 3)], member=True)["total"], 6750)
+        self.assertEqual(checkout([("tee", 3)])["discount"], 0)
