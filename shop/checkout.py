@@ -8,3 +8,10 @@ def checkout(cart):
     items = sum(PRICES[sku] * qty for sku, qty in cart)
     shipping = 0 if items > FREE_SHIPPING_FROM else SHIPPING_CENTS
     return {"items": items, "shipping": shipping, "total": items + shipping}
+
+
+def member_checkout(cart):
+    """checkout() for members: 10% off the products, never the shipping."""
+    r = checkout(cart)
+    discount = r["items"] // 10
+    return dict(r, discount=discount, total=r["total"] - discount)
